@@ -2,8 +2,8 @@ import java.util.ArrayList;
 
 /**
  * An Integer Binary Search Tree
- * @author: Your Name Here
- * @version: Date
+ * @author: Chase Edwards
+ * @version: 12.9.25
  */
 
 public class BST {
@@ -47,32 +47,76 @@ public class BST {
      * @return true if val is in the tree, false otherwise
      */
     public boolean search(int val) {
-        // TODO: Complete the search function
-        return false;
+        return searchHelper(root, val);
     }
+
+    private boolean searchHelper(BSTNode node, int val) {
+        if (node == null) return false;
+        if (node.getVal() == val) return true;
+
+        if (val < node.getVal()) {
+            return searchHelper(node.getLeft(), val);
+        } else {
+            return searchHelper(node.getRight(), val);
+        }
+    }
+
 
     /**
      * @return ArrayList of BSTNodes in inorder
      */
     public ArrayList<BSTNode> getInorder() {
-        // TODO: Complete inorder traversal
-        return null;
+        ArrayList<BSTNode> result = new ArrayList<>();
+        getInorderHelper(root, result);
+        return result;
+    }
+
+    private void getInorderHelper(BSTNode node, ArrayList<BSTNode> list) {
+        if (node == null) {
+            return;
+        }
+
+        getInorderHelper(node.getLeft(), list);
+        list.add(node);
+        getInorderHelper(node.getRight(), list);
     }
 
     /**
      * @return ArrayList of BSTNodes in preorder
      */
     public ArrayList<BSTNode> getPreorder() {
-        // TODO: Complete preorder traversal
-        return null;
+        ArrayList<BSTNode> result = new ArrayList<>();
+        getPreorderHelper(root, result);
+        return result;
+    }
+
+    private void getPreorderHelper(BSTNode node, ArrayList<BSTNode> list) {
+        if (node == null) {
+            return;
+        }
+
+        list.add(node);
+        getPreorderHelper(node.getLeft(), list);
+        getPreorderHelper(node.getRight(), list);
     }
 
     /**
      * @return ArrayList of BSTNodes in postorder
      */
     public ArrayList<BSTNode> getPostorder() {
-        // TODO: Complete postorder traversal
-        return null;
+        ArrayList<BSTNode> result = new ArrayList<>();
+        getPostorderHelper(root, result);
+        return result;
+    }
+
+    private void getPostorderHelper(BSTNode node, ArrayList<BSTNode> list) {
+        if (node == null) {
+            return;
+        }
+
+        getPostorderHelper(node.getLeft(), list);
+        getPostorderHelper(node.getRight(), list);
+        list.add(node);
     }
 
     /**
@@ -82,7 +126,21 @@ public class BST {
      * @param val The value ot insert
      */
     public void insert(int val) {
-        // TODO: Complete insert
+       root = insertHelper(root, val);
+    }
+
+    private BSTNode insertHelper(BSTNode node, int val) {
+        if (node == null) {
+            return new BSTNode(val);
+        }
+
+        if (val < node.getVal()) {
+            node.setLeft(insertHelper(node.getLeft(), val));
+        } else if (val > node.getVal()) {
+            node.setRight(insertHelper(node.getRight(), val));
+        }
+
+        return node;
     }
 
     /**
@@ -91,8 +149,20 @@ public class BST {
      * @return true if valid false otherwise
      */
     public boolean isValidBST() {
-        // TODO: Optional Challenge!
-        return false;
+        return isValidBSTHelper(root, Integer.MIN_VALUE, Integer.MAX_VALUE);
+    }
+
+    private boolean isValidBSTHelper(BSTNode node, int min, int max) {
+        if (node == null) {
+            return true;
+        }
+
+        if(node.getVal() <= min || node.getVal() >= max) {
+            return false;
+        }
+
+        return isValidBSTHelper(node.getLeft(), min, node.getVal()) &&
+                isValidBSTHelper(node.getRight(), node.getVal(), max);
     }
 
     public static void main(String[] args) {
@@ -106,15 +176,16 @@ public class BST {
         System.out.println("\nSearching for 22 in the tree");
         System.out.println(tree.search(22));
 
+        ArrayList<BSTNode> sol;
         System.out.println("\nPreorder traversal of binary tree is");
-        ArrayList<BSTNode> sol = tree.getPreorder();
+        sol = tree.getPreorder();
         printNodes(sol);
 
         System.out.println("\nInorder traversal of binary tree is");
         sol = tree.getInorder();
         printNodes(sol);
 
-        System.out.println("\nPostorder traversal of binary tree is");
+       System.out.println("\nPostorder traversal of binary tree is");
         sol = tree.getPostorder();
         printNodes(sol);
 
